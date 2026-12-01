@@ -70,7 +70,7 @@ openStories: Текст для наступного випуску
   const archive = readFileSync(join(project, 'dist/archive/index.html'), 'utf8');
   assert.match(archive, /href="\/ua-briefing-site\/briefings\/2026-03-02-am\/"/);
 
-  const wrongPath = join(briefings, '2026-03-02-AM.md');
+  const wrongPath = join(briefings, '2026-03-02-pm.md');
   renameSync(path, wrongPath);
   const mismatch = build();
   assert.notEqual(mismatch.status, 0, mismatch.output);

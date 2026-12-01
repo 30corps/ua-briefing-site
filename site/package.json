@@ -8,15 +8,19 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && if [ -d dist/briefings ]; then pagefind --site dist --glob 'briefings/**/*.html'; fi",
     "test": "node --test",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "verify": "npm test && npm run build && node scripts/check-homepage.mjs"
   },
   "dependencies": {
+    "@orama/stemmers": "^3.1.18",
+    "@pagefind/default-ui": "^1.6.0",
     "astro": "^7.4.13"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11"
+    "@types/node": "^26.6.11",
+    "pagefind": "^1.6.0"
   }
 }
