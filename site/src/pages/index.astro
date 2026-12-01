@@ -1,10 +1,15 @@
 ---
+import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { getBriefings } from '../lib/briefings';
+
+const [latest] = await getBriefings();
+const Content = latest ? (await render(latest)).Content : null;
 ---
 
 <Base title="Брифінги новин">
   <main>
     <h1>Брифінги новин</h1>
-    <p>Сайт у розробці.</p>
+    {Content ? <Content /> : <p>Брифінгів поки немає.</p>}
   </main>
 </Base>
