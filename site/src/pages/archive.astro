@@ -11,12 +11,12 @@ const monthLabel = new Intl.DateTimeFormat('uk-UA', { month: 'long', year: 'nume
   <h1>Архів брифінгів</h1>
   {briefings.length === 0 && <p>Брифінгів поки немає.</p>}
   {Array.from(months.values(), editions => (
-    <section>
+    <section class="month">
       <h2>{monthLabel.format(editions[0].data.date)}</h2>
       <ul>
         {editions.map(({ id, data }) => (
           <li><a href={briefingUrl(id)}>
-            <time datetime={isoDate(data.date)}>{briefingDate.format(data.date)}</time> · {editionLabel(data.edition)}
+            <time datetime={isoDate(data.date)}>{briefingDate.format(data.date)}</time> <span>{editionLabel(data.edition)}</span>
           </a></li>
         ))}
       </ul>

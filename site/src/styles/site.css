@@ -1,0 +1,90 @@
+:root {
+  color-scheme: light dark;
+  --paper: #f6f4ef;
+  --ink: #1f2628;
+  --muted: #536267;
+  --rule: #a3adb0;
+  --accent: #035c6b;
+  --bar: #061a20;
+  --bar-text: #f6f4ef;
+  --orange: #ffae33;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #061a20;
+    --ink: #f6f4ef;
+    --muted: #a9bfc2;
+    --rule: #3d5c63;
+    --accent: #cdf7fe;
+    --bar: #0d2e36;
+  }
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+.wrap { width: min(calc(100% - 32px), 48rem); margin-inline: auto; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: 1rem; top: -6rem; z-index: 1; }
+.skip:focus { top: .5rem; padding: .5rem; background: var(--paper); }
+
+.masthead {
+  color: var(--bar-text);
+  background: var(--bar) url('../assets/contours.webp') right center / auto 15rem no-repeat;
+}
+.topbar, .topbar nav, footer { display: flex; align-items: center; gap: 1.25rem; }
+.topbar { justify-content: space-between; flex-wrap: wrap; padding-block: 1rem; }
+.topbar a { color: inherit; text-decoration: none; }
+.topbar a:focus-visible { outline-color: var(--orange); }
+.brand {
+  font: 1rem/1.4 var(--mono);
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.topbar nav { font-size: .9375rem; }
+.topbar nav a { padding-block: .25rem; }
+.topbar nav a:hover, .topbar [aria-current] { text-decoration: underline; text-underline-offset: .45em; }
+.topbar nav [aria-current] { text-decoration-color: var(--orange); text-decoration-thickness: 2px; }
+.topbar [aria-disabled] { color: #b8cbcd; }
+
+main { min-height: 65vh; padding-block: clamp(2rem, 6vw, 5rem); overflow-wrap: anywhere; }
+@font-face {
+  font-family: "Briefing NameTape";
+  src: local("UAF Sans NameTape"), local("UAFSans-NameTape");
+}
+h1 {
+  margin: 0 0 1.5rem;
+  font: 400 clamp(2rem, 5vw, 3.5rem)/1.08 "Briefing NameTape", "Arial Narrow", system-ui, sans-serif;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.edition { border-bottom: 2px solid var(--ink); padding-bottom: 1.75rem; }
+.edition h1 { margin-bottom: 0; }
+.dateline { display: flex; flex-wrap: wrap; gap: .4rem 1rem; margin: 0 0 .9rem; font-size: .9rem; color: var(--muted); }
+.dateline, footer { font-family: var(--mono); }
+.dateline time { color: var(--ink); }
+.dateline span { border-inline-start: 1px solid var(--rule); padding-inline-start: 1rem; }
+.stories { max-width: 70ch; font-size: clamp(1rem, 1.8vw, 1.125rem); line-height: 1.65; }
+.stories h2, .month h2 {
+  margin: 2.5rem 0 1rem; color: var(--accent); font-size: 1.15rem; line-height: 1.35;
+}
+.stories ul, .stories ol { padding-inline-start: 1.4em; }
+.stories li { padding-inline-start: .2em; margin-block: 1em; }
+.stories li::marker { color: var(--accent); }
+article { margin-bottom: 2rem; }
+main nav { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.month h2 { text-transform: capitalize; }
+.month ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
+.month li { border-bottom: 1px solid var(--rule); }
+.month a { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: .85rem 0; }
+.month span { color: var(--muted); }
+footer { justify-content: space-between; border-top: 1px solid var(--rule); padding-block: 1.5rem; font-size: .9rem; }
+@media (max-width: 32rem) {
+  .topbar { align-items: flex-start; flex-direction: column; gap: .65rem; }
+}

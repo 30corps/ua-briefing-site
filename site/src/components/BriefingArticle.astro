@@ -1,16 +1,17 @@
 ---
 import { render } from 'astro:content';
-import { briefingTitle, type Briefing } from '../lib/briefings';
+import { briefingDate, editionLabel, isoDate, type Briefing } from '../lib/briefings';
 
 interface Props { briefing: Briefing }
 const { briefing } = Astro.props;
+const { date, edition, warDay } = briefing.data;
 const { Content } = await render(briefing);
 ---
 
 <article>
-  <header>
-    <h1>{briefingTitle(briefing)}</h1>
-    <p>День війни {briefing.data.warDay}</p>
+  <header class="edition">
+    <p class="dateline"><time datetime={isoDate(date)}>{briefingDate.format(date)}</time> <span>День війни {warDay}</span></p>
+    <h1>{editionLabel(edition)} брифінг</h1>
   </header>
-  <Content />
+  <div class="stories"><Content /></div>
 </article>
