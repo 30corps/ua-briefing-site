@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import { briefingDate, briefingUrl, editionLabel, getBriefings, isoDate } from '../lib/briefings';
+
+const briefings = await getBriefings();
+const months = Map.groupBy(briefings, ({ data }) => isoDate(data.date).slice(0, 7));
+const monthLabel = new Intl.DateTimeFormat('uk-UA', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+
+<Base title="Архів брифінгів">
+  <h1>Архів брифінгів</h1>
+  {briefings.length === 0 && <p>Брифінгів поки немає.</p>}
+  {Array.from(months.values(), editions => (
+    <section>
+      <h2>{monthLabel.format(editions[0].data.date)}</h2>
+      <ul>
+        {editions.map(({ id, data }) => (
+          <li><a href={briefingUrl(id)}>
+            <time datetime={isoDate(data.date)}>{briefingDate.format(data.date)}</time> · {editionLabel(data.edition)}
+          </a></li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Base>

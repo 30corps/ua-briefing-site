@@ -1,15 +1,18 @@
 ---
-import { render } from 'astro:content';
+import BriefingArticle from '../components/BriefingArticle.astro';
 import Base from '../layouts/Base.astro';
-import { getBriefings } from '../lib/briefings';
+import { briefingTitle, briefingUrl, getBriefings } from '../lib/briefings';
 
 const [latest] = await getBriefings();
-const Content = latest ? (await render(latest)).Content : null;
 ---
 
-<Base title="Брифінги новин">
-  <main>
-    <h1>Брифінги новин</h1>
-    {Content ? <Content /> : <p>Брифінгів поки немає.</p>}
-  </main>
+<Base title={latest ? briefingTitle(latest) : 'Останній брифінг'}>
+  {latest ? (
+    <>
+      <BriefingArticle briefing={latest} />
+      <a href={briefingUrl(latest.id)}>Постійне посилання на випуск</a>
+    </>
+  ) : (
+    <><h1>Останній брифінг</h1><p>Брифінгів поки немає.</p></>
+  )}
 </Base>

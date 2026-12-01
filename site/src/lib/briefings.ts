@@ -37,3 +37,19 @@ export async function getBriefings(): Promise<Briefing[]> {
   }
   return sortNewestFirst(list);
 }
+
+export const briefingDate = new Intl.DateTimeFormat('uk-UA', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC',
+});
+
+export function editionLabel(edition: Briefing['data']['edition']): string {
+  return edition === 'am' ? 'Ранковий' : 'Вечірній';
+}
+
+export function briefingTitle({ data }: Briefing): string {
+  return `${editionLabel(data.edition)} брифінг · ${briefingDate.format(data.date)}`;
+}
+
+export function briefingUrl(id: string): string {
+  return `${import.meta.env.BASE_URL}briefings/${id}/`;
+}

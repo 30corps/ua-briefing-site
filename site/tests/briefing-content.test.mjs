@@ -51,12 +51,24 @@ openStories: Текст для наступного випуску
 ## Новина для читача
 `;
 
+  const empty = build();
+  assert.equal(empty.status, 0, empty.output);
+  for (const page of ['index.html', 'archive/index.html']) {
+    assert.match(readFileSync(join(project, 'dist', page), 'utf8'), /Брифінгів поки немає/);
+  }
+
   writeFileSync(path, sample);
   const valid = build();
   assert.equal(valid.status, 0, valid.output);
   const html = readFileSync(join(project, 'dist/index.html'), 'utf8');
-  assert.match(html, /Новина для читача/);
-  assert.doesNotMatch(html, /Текст для наступного випуску/);
+  const detail = readFileSync(join(project, 'dist/briefings/2026-03-02-am/index.html'), 'utf8');
+  for (const page of [html, detail]) {
+    assert.match(page, /День війни 1468/);
+    assert.match(page, /Новина для читача/);
+    assert.doesNotMatch(page, /Текст для наступного випуску/);
+  }
+  const archive = readFileSync(join(project, 'dist/archive/index.html'), 'utf8');
+  assert.match(archive, /href="\/ua-briefing-site\/briefings\/2026-03-02-am\/"/);
 
   const wrongPath = join(briefings, '2026-03-02-AM.md');
   renameSync(path, wrongPath);

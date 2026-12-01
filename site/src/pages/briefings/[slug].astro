@@ -1,0 +1,23 @@
+---
+import BriefingArticle from '../../components/BriefingArticle.astro';
+import Base from '../../layouts/Base.astro';
+import { briefingTitle, briefingUrl, getBriefings } from '../../lib/briefings';
+
+export async function getStaticPaths() {
+  const briefings = await getBriefings();
+  return briefings.map((briefing, index) => ({
+    params: { slug: briefing.id },
+    props: { briefing, previous: briefings[index + 1]?.id, next: briefings[index - 1]?.id },
+  }));
+}
+
+const { briefing, previous, next } = Astro.props;
+---
+
+<Base title={briefingTitle(briefing)}>
+  <BriefingArticle briefing={briefing} />
+  {(previous || next) && <nav aria-label="Сусідні випуски">
+    {previous && <a rel="prev" href={briefingUrl(previous)}>Попередній</a>}
+    {next && <a rel="next" href={briefingUrl(next)}>Наступний</a>}
+  </nav>}
+</Base>
