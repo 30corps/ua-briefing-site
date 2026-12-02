@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import { getBriefings } from '../lib/briefings';
+import '@pagefind/default-ui/css/ui.css';
+
+const hasBriefings = (await getBriefings()).length > 0;
+---
+
+<Base title="Пошук у брифінгах">
+  <h1>Пошук у брифінгах</h1>
+  {hasBriefings ? <>
+    <div id="search" role="search"></div>
+    <noscript>Для пошуку увімкніть JavaScript.</noscript>
+  </> : <p>Брифінгів поки немає.</p>}
+</Base>
+
+<script>
+  import { PagefindUI } from '@pagefind/default-ui';
+  import { stemmer } from '@orama/stemmers/ukrainian';
+
+  const element = document.getElementById('search');
+  if (element) {
+    new PagefindUI({
+      element,
+      bundlePath: `${import.meta.env.BASE_URL}pagefind/`,
+      baseUrl: import.meta.env.BASE_URL,
+      showImages: false,
+      // The result title already contains the formatted date and edition.
+      processResult: result => ({ ...result, meta: { title: result.meta.title } }),
+      translations: {
+        placeholder: 'Введіть пошуковий запит',
+        zero_results: 'Нічого не знайдено',
+        one_result: 'Знайдено випусків: [COUNT]',
+        many_results: 'Знайдено випусків: [COUNT]',
+      },
+      // Pagefind supports prefix search but has no built-in Ukrainian stemmer.
+      // Preserve quoted phrases so readers can still request exact matches.
+      processTerm: (query: string) => query.replace(/"[^"]*(?:"|$)|[а-яіїєґ]+/giu, word =>
+        word.startsWith('"') ? word : stemmer(word.toLocaleLowerCase('uk'))
+      ),
+    });
+  }
+</script>
+
+<style>
+  #search {
+    --pagefind-ui-text: var(--ink);
+    --pagefind-ui-background: var(--paper);
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-border: var(--rule);
+    --pagefind-ui-font: inherit;
+  }
+</style>
