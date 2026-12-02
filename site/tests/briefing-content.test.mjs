@@ -49,6 +49,10 @@ openStories: Текст для наступного випуску
 ---
 
 ## Новина для читача
+
+[Джерело](https://news.example/story)
+<a href="//news.example/report" rel="nofollow">Репортаж</a>
+<a href="https://30corps.github.io/ua-briefing-site/archive/" target="_blank">Архів</a>
 `;
 
   const empty = build();
@@ -63,6 +67,22 @@ openStories: Текст для наступного випуску
   const html = readFileSync(join(project, 'dist/index.html'), 'utf8');
   const detail = readFileSync(join(project, 'dist/briefings/2026-03-02-am/index.html'), 'utf8');
   for (const page of [html, detail]) {
+    const anchors = page.match(/<a\b[^>]*>/g);
+    function linkFor(href) {
+      const link = anchors.find((tag) => tag.includes(`href="${href}"`));
+      assert.ok(link, `Missing link to ${href}`);
+      return link;
+    }
+    for (const href of ['https://news.example/story', '//news.example/report']) {
+      const link = linkFor(href);
+      assert.match(link, /target="_blank"/);
+      assert.match(link, /rel="[^"]*\bnoopener\b[^"]*"/);
+      if (href.startsWith('//')) assert.match(link, /rel="[^"]*\bnofollow\b[^"]*"/);
+    }
+    for (const href of ['https://30corps.github.io/ua-briefing-site/archive/', '/ua-briefing-site/search/', '#main']) {
+      const link = linkFor(href);
+      assert.doesNotMatch(link, /target=/);
+    }
     assert.match(page, /День війни 1468/);
     assert.match(page, /Новина для читача/);
     assert.doesNotMatch(page, /Текст для наступного випуску/);
